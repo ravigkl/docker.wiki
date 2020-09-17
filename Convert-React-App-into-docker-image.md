@@ -1,13 +1,13 @@
-#Install create-react-app
+# Install create-react-app
 $npm i -g create-react-app@3.4.1
-#Create new project using create-react-app
+# Create new project using create-react-app
 $npm init create-react-app sample-app --use-npm
 
 Change the directory to sample-app , $cd sample-app
 
-#Create a Dockerfile at the root of the project
+# Create a Dockerfile at the root of the project
 `
-#fetch the official nodejs image
+# fetch the official nodejs image
 FROM node:13.12.0-alpine
 
 #set the working directory
@@ -35,7 +35,7 @@ CMD ["npm", "start"]
     Dockerfile.prod
     
 `
-#Build image locally using docker and run it interactive or detached mode
+# Build image locally using docker and run it interactive or detached mode
 $docker build -t sample:dev .
 
 **Note in Windows OS, run the below command using the Powershell(PS) else PWD will not work, if not using PS, then pass the complete path of PWD**
@@ -84,7 +84,7 @@ CMD ["nginx", "-g", "daemon off;"]
 
 `
 
-#docker-compose can be used to create multiple services and containers and make it up and down by single command
+# docker-compose can be used to create multiple services and containers and make it up and down by single command
 for development, the following the docker-compose.yml file
 `
 version: '3.7'
@@ -105,12 +105,12 @@ services:
             -  CHOKIDAR_USEPOLLING=true
 `
 
-#Run and stop using docker-compose as follows
+# Run and stop using docker-compose as follows
 $docker-compose up -d --build
 $docker-compose stop
 
 
-#Dockerfile.prod for Production deployment on nginx server
+# Dockerfile.prod for Production deployment on nginx server
 
 **Dockerfile.prod**
 `
@@ -149,7 +149,7 @@ CMD ["nginx", "-g", "daemon off;"]
 
 `
 
-#docker-compose.prod.yml for docker-compose file
+# docker-compose.prod.yml for docker-compose file
 `
 version: '3.7'
 
@@ -164,11 +164,11 @@ services:
             -  '1337:80'
 `
 
-#Build the production docker image and run it
+# Build the production docker image and run it
 $docker build -f Dockerfile.prod -t sample:prod .
 $docker run -it --rm -p 1337:80 sample:prod
 
-#Use docker-compose for prod as docker-compose.prod.yml
+# Use docker-compose for prod as docker-compose.prod.yml
 `
 version: '3.7'
 
@@ -183,11 +183,11 @@ services:
             -  '1337:80'
 `
 
-#Fire up the container using docker-compose
+# Fire up the container using docker-compose
 $docker-compose -f docker-composer.prod.yml up -d --build
 
 
-#Push code into Docker Hub
+# Push code into Docker Hub
 `
 $docker build -f Dockerfile.prod -t ravigkl/sample:prod .
 $docker build -t ravigkl/sample:dev .
@@ -198,7 +198,7 @@ $docker push ravigkl/sample:dev
 $docker push ravigkl/sample:prod
 `
 
-#Run code from Docker Hub
+# Run code from Docker Hub
 $docker run -it --rm -p 3001:3000 ravigkl/sample:dev
 $docker run -it --rm -p 1337:80 ravigkl/sample:prod
 
