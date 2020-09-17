@@ -7,7 +7,7 @@ Change the directory to sample-app , $cd sample-app
 
 # Create a Dockerfile at the root of the project
 `
-# fetch the official nodejs image
+#fetch the official nodejs image
 FROM node:13.12.0-alpine
 
 #set the working directory
